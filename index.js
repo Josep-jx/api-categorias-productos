@@ -3,7 +3,7 @@ import cors from "cors";
 import { PORT } from './config/config.js';
 import { sequelize } from "./db/conexion.js";
 
-import './models/relaciones.js'; // carga los modelos y sus asociaciones
+import './models/relaciones.js'; 
 
 import categoriaRoutes from './router/categoria.routes.js';
 import productoRoutes from './router/producto.routes.js';
@@ -16,7 +16,6 @@ app.use(cors());
 app.use('/api/categorias', categoriaRoutes);
 app.use('/api/productos', productoRoutes);
 
-// Ruta no encontrada
 app.use((req, res) => {
     res.status(404).json({ error: 'Ruta no encontrada' });
 });
